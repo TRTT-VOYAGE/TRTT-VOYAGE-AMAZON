@@ -42,3 +42,8 @@ TRTT Voyage may earn a commission from qualifying purchases at no additional cos
 ## Deployment boundary
 
 This repository build does not activate GitHub Pages or any production deployment. Hosting, domain routing, and live integration require separate Owner approval.
+
+
+## Diamond King connected project bridge
+
+This repository is the Amazon Picks module in the DR-TRTT-OPS-001 ecosystem coordinated by [Diamond King Command Center](https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6). It connects with the [Learning Journey](https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey) and [Travelpayout](https://github.com/TRTT-VOYAGE/Travelpayout) modules. The Command Center owns cross-project memory, decisions and the machine-readable registry; this repository remains the source of truth for the six-item Amazon catalog. See [the bridge guide](docs/DIAMOND-KING-BRIDGE-001.md).
