@@ -28,5 +28,5 @@ assert.match(app, /sponsored nofollow noopener noreferrer/);
 assert.match(app, /target = "_blank"/);
 assert.doesNotMatch(app, /innerHTML/);
 assert.doesNotMatch(html, /amzn\.to\//, "affiliate URLs belong only in the approved data file");
-assert.match(readme, /exactly six Amazon products approved by the Owner/i);
+assert.match(readme, /exactly six Owner-approved items/i);
 console.log("PASS: six approved items, exact names and URLs, disclosure, safe rendering and direct sponsored links.");
