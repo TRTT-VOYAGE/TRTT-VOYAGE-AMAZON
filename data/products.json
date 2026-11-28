@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "catalog": "TRTT Voyage Owner-approved Amazon Picks",
+  "policy": "Exactly six Owner-supplied items. Do not add, replace, or rewrite product URLs without Owner approval.",
+  "products": [
+    {"id": 1, "name": "Unknown books", "category": "books", "categoryLabel": "Books", "url": "https://amzn.to/4f0psll"},
+    {"id": 2, "name": "Hot Wheels Sprint Circuit", "category": "toys-games", "categoryLabel": "Toys & games", "url": "https://amzn.to/3XPGTiC"},
+    {"id": 3, "name": "Jellycat Bagel Gift", "category": "gifts", "categoryLabel": "Gifts", "url": "https://amzn.to/4AOBrei"},
+    {"id": 4, "name": "Christmas Puzzle 100 Pieces", "category": "puzzles", "categoryLabel": "Puzzles", "url": "https://amzn.to/48LAF5K"},
+    {"id": 5, "name": "Exploding Kittens Drawing Game", "category": "toys-games", "categoryLabel": "Toys & games", "url": "https://amzn.to/4tmjVeR"},
+    {"id": 6, "name": "Customers are the Answer to Everything", "category": "books", "categoryLabel": "Books", "url": "https://amzn.to/4j6yfVj"}
+  ]
+}
