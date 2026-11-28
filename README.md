@@ -3,7 +3,7 @@
 **Project:** DR-TRTT-OPS-001  
 **Brand:** [TRTT Voyage](https://trttvoyage.com) — From Vision to Global Brand! Explore Beyond. Discover Everything.
 
-A lightweight, responsive directory for exactly six Owner-approved items and Amazon products approved for TRTT Voyage recommendations.
+A lightweight, responsive directory for exactly six Amazon products approved by the Owner — the six Owner-approved items for TRTT Voyage recommendations.
 
 ## Included
 
