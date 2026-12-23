@@ -1,0 +1,62 @@
+name: Amazon Picks — Node Contract and Catalog Tests
+
+on:
+  pull_request:
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-*.yml"
+      - "tests/validate.js"
+      - "data/products.json"
+      - ".github/workflows/spider-web-node-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-*.yml"
+      - "tests/validate.js"
+      - "data/products.json"
+      - ".github/workflows/spider-web-node-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amazon-picks-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Node Manifest and Approved Catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run existing approved-catalog tests
+        run: npm test
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Validate known-good synthetic manifest
+        run: ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-valid.yml
+      - name: Ensure invalid synthetic manifest is rejected
+        run: |
+          if ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-invalid.yml; then
+            echo "::error::Invalid fixture unexpectedly passed"
+            exit 1
+          fi
+      - name: Validate repository manifest when present
+        run: |
+          if [ -f .github/TRTT-SPIDER-WEB-NODE.yml ]; then
+            ruby scripts/validate_spider_web_node.rb .github/TRTT-SPIDER-WEB-NODE.yml
+          else
+            echo "::notice::Node manifest is proposed in separate open PR #7; synthetic validation completed."
+          fi
